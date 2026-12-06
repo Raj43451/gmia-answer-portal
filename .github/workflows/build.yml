@@ -16,15 +16,26 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install Capacitor & Prepare Web Dir
+      - name: Install Capacitor & Prepare Config
         run: |
           npm install
           mkdir -p www
           cp index.html www/
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.gmiacademy.answerportal",
+            "appName": "GMIA Answer Portal",
+            "webDir": "www",
+            "server": {
+              "url": "https://script.google.com/macros/s/AKfycbzmMPkAHqUlLWS0kGA6C3H_5fbr9Gt86yZfCJeVdUgG0nTa_lAYmYSyXX3agSqv9v8/exec",
+              "cleartext": true,
+              "allowNavigation": ["script.google.com", "*.googleusercontent.com", "*.google.com"]
+            }
+          }
+          EOF
 
-      - name: Init & Sync Android Project
+      - name: Add & Sync Android Project
         run: |
-          npx cap init "GMIA Answer Portal" "com.gmiacademy.answerportal" --web-dir=www
           npx cap add android
           npx cap sync android
 
